@@ -1,7 +1,7 @@
 <!DOCTYPE html><script src="/static/loader.js"></script>
 ----------
 Title: IEEE-754 floating-point converter
-LastUpdated: Saturday, 07 November 2026
+LastUpdated: Tuesday, 15 December 2026
 ----------
 
 # IEEE-754 floating-point converter
@@ -47,7 +47,7 @@ the code and to make it handle single-precision floats at the same time.
     }
 
     function bitsToFloat64 (x) {
-        buffer.setBigUint64(0, x, true);
+        buffer.setBigUint64(0, BigInt(x), true);
         return buffer.getFloat64(0, true);
     }
 
@@ -70,7 +70,7 @@ the code and to make it handle single-precision floats at the same time.
     }
 
     function changedFloat64 () {
-        let as_string = S("#float32").value.toLowerCase();
+        let as_string = S("#float64").value.toLowerCase();
         if (as_string.startsWith("0x"))
             as_string = as_string.slice(2);
         const as_number = bitsToFloat64(parseInt(as_string, 16));
